@@ -45,7 +45,10 @@ export default function Sidebar() {
     if (!filterQuery.trim()) return queenProfiles;
     const q = filterQuery.toLowerCase();
     return queenProfiles.filter(
-      (qn) => qn.id.toLowerCase().includes(q) || qn.title.toLowerCase().includes(q)
+      (qn) =>
+        qn.id.toLowerCase().includes(q) ||
+        qn.name.toLowerCase().includes(q) ||
+        qn.title.toLowerCase().includes(q)
     );
   }, [queenProfiles, filterQuery]);
 
@@ -84,7 +87,7 @@ export default function Sidebar() {
     }
   };
 
-  // ΓöÇΓöÇ Resizable width ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  // -- Resizable width --------------------------------------------------
   const MIN_WIDTH = 180;
   const MAX_WIDTH = 400;
   const [width, setWidth] = useState(240);
